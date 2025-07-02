@@ -25,13 +25,14 @@ brew services start redis
 brew services info redis
 
 ###  Interact with redis by using 'redis-cli'
-example as:
+example as(6379 is the default port number of redis server):
 "Desktop % redis-cli
 127.0.0.1:6379> "
 
 ## Basic Cases
 ### Case 1: PING the redis server
 127.0.0.1:6379> PING
+
 PONG
 
 127.0.0.1:6379>
@@ -44,6 +45,35 @@ OK
 127.0.0.1:6379> get key_hello
 
 "Hello Redis"
+
+### Case 3: Increment a number
+127.0.0.1:6379> set number1 100
+
+OK
+
+127.0.0.1:6379> incr number1
+
+(integer) 101
+
+127.0.0.1:6379> get number1
+
+"101"
+
+### Case 4: Add elements into list
+127.0.0.1:6379> lpush list1 "item1"
+
+(integer) 1
+
+127.0.0.1:6379> lpush list1 "item2"
+
+(integer) 2
+
+127.0.0.1:6379> lrange list1 0 -1
+
+1) "item2"
+2) "item1"
+
+
 
 
 
