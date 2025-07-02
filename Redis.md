@@ -13,6 +13,13 @@
 > * Sorted Sets, etc
 * Supported different communication patterns: like pub/sub, stream etc...
 
+# Features
+* Communication Protocol
+> * Gossip Protocol: In redis cluster, Each node maintains some awareness of other nodes via a gossip protocol.
+
+# Limitations
+> * Redis expects all the data for a given request to be on a single node! Choosing how to structure your keys is how you scale Redis.
+
 # Play With Redis
 ## Prerequest
 ### Install redis with homebrew
