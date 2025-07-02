@@ -33,12 +33,16 @@ example as:
 ### Case 1: PING the redis server
 127.0.0.1:6379> PING
 PONG
+
 127.0.0.1:6379>
 
 ### Case 2: set a key-value pair
 127.0.0.1:6379> set key_hello "Hello Redis"
+
 OK
+
 127.0.0.1:6379> get key_hello
+
 "Hello Redis"
 
 
