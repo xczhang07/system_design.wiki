@@ -108,6 +108,12 @@ OK
 ### Quit redis-cli tool
 127.0.0.1:6379> QUIT
 
+* Usage
+> * Cache
+> * Distributed Lock
+> * Leaderboards
+> * Rate limiter
+> * 
 
 
 
@@ -115,3 +121,6 @@ OK
 
 
 
+
+
+* 
