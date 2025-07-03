@@ -113,14 +113,6 @@ OK
 > * Distributed Lock
 > * Leaderboards
 > * Rate limiter
-> * 
-
-
-
-
-
-
-
-
-
-* 
+> * Pub/Sub
+> * Proximity Search
+> * Event Sourcing
