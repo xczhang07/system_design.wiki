@@ -1,5 +1,5 @@
 
-# Redis is a versatile, simple and fast technology, which is widely used in system design interview.
+Redis is a versatile, simple and fast technology, which is widely used in system design interview.
 
 # Basic Concept
 * Written in C, operation fast
