@@ -9,6 +9,18 @@
 > * **Immutability**: Once written, messages in a partition cannot be altered or deleted. This immutability is crucial for Kafka’s performance and reliability. It simplifies replication, speeds up recovery processes, and avoids consistency issues common in systems where data can be changed.
 > * **Efficiency**: By restricting operations to appending data at the end of the log, Kafka minimizes disk seek times, which are a major bottleneck in many storage systems.
 > * **Scalability**: The simplicity of the append-only log mechanism facilitates horizontal scaling. More partitions can be added and distributed across a cluster of brokers to handle increasing loads, and each partition can be replicated across multiple brokers to enhance fault tolerance.
+* Replication Model
+> * Leader-follower replication model
+> * Leader Replica Assignment: Each partition has a designated leader replica, which resides on a broker. This leader replica is responsible for handling all read and write requests for the partition.
+> * Follower Replication: Alongside the leader replica, several follower replicas exist for each partition, residing on different brokers. These followers do not handle direct client requests; instead, they passively replicate the data from the leader replica. 
+> * Synchronization and Consistency: Followers continuously sync with the leader replica to ensure they have the latest set of messages appended to the partition log.
+* Consumer Pull-Based Model
+> * it lets consumers control their consumption rate.
+> * simplifies failure handling.
+> * prevents overwhelming slow consumers.
+> * enables efficient batching.
+
+
 
 ## Terminology
 * **Producer**: A server or process puts the event into the queue.
@@ -34,3 +46,13 @@ to use keys to ensure that messages are processed in order, and the choice of th
 > * **Partition Determination**: Kafka uses a partitioning algorithm that hashes the message key to assign the message to a specific partition. If the message does not have a key, Kafka can either round-robin the message to partitions or follow another partitioning logic defined in the producer configuration. This ensures that messages with the same key always go to the same partition, preserving order at the partition level.
 > * **Broker Assignment**: Once the partition is determined, Kafka then identifies which broker holds that particular partition. The mapping of partitions to specific brokers is managed by the Kafka cluster metadata, which is maintained by the Kafka controller (a role within the broker cluster). The producer uses this metadata to send the message directly to the broker that hosts the target partition.
 
+# Kafka in Interview
+When shall we use kafka in interview ? 
+## Message Queue
+> * You have processing that can be done asynchronously.  Youtube
+> * You need to ensure that messages are processed in order. Ticket Master
+> * You want to decouple the producer and consumer so that they can scale independently.
+
+## Stream
+> * You require continuous and immediate processing of incoming data, treating it as a real-time flow. Design Ads Click Aggregator
+> * Messages need to be processed by multiple consumers simultaneously.  Facebook live comments
