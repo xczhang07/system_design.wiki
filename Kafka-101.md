@@ -19,6 +19,11 @@
 > * simplifies failure handling.
 > * prevents overwhelming slow consumers.
 > * enables efficient batching.
+* Kafka message format
+> * header
+> * key
+> * value
+> * timestamp
 
 
 
