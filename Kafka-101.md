@@ -82,4 +82,31 @@ No matter which one reached, the message will be purged.
 > * install JDK(java development kit), kafka is running on java virtual machine.**brew install openjdk@17** # Or openjdk@11, or openjdk (which installs the latest LTS)
 > * install kafka: **brew install kafka** (this command will install kafka and zookeeper)
 > * starting kafka with steps:
-> > * start kafka: brew services start kafka 
+> > * start kafka: **brew services start kafka** 
+> > > * ==> Successfully started `kafka` (label: homebrew.mxcl.kafka)
+> > * list kafka instance info: **brew services info kafka**
+> > > * kafka (homebrew.mxcl.kafka)
+Running: ✔
+Loaded: ✔
+Schedulable: ✘
+> > * create kafka topics: **/opt/homebrew/bin/kafka-topics --bootstrap-server localhost:9092 --create --topic my_first_topic --partitions 1 --replication-factor 1**
+> > > * Created topic my_first_topic.
+> > * list kafka topics info: **/opt/homebrew/bin/kafka-topics --bootstrap-server localhost:9092 --list**
+> > > * my_first_topic
+
+## Open a new terminal to start a kafka producer
+> * **/opt/homebrew/bin/kafka-console-producer --bootstrap-server localhost:9092 --topic my_first_topic**
+> Then you can type some msg as example:
+> * >This is my first formal msg
+> * >Hey hello
+> * >here is the live msg again
+
+## Open another terminal to start a kafka consumer
+> * **/opt/homebrew/bin/kafka-console-consumer --bootstrap-server localhost:9092 --topic my_first_topic --from-beginning**
+> Then you will receive all the msg you just typed in kafka producer
+> * >This is my first formal msg
+> * >Hey hello
+> * >here is the live msg again
+
+# Stop Kafka Service
+* > **brew services stop kafka**
