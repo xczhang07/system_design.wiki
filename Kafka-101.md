@@ -61,3 +61,25 @@ When shall we use kafka in interview ?
 ## Stream
 > * You require continuous and immediate processing of incoming data, treating it as a real-time flow. Design Ads Click Aggregator
 > * Messages need to be processed by multiple consumers simultaneously.  Facebook live comments
+
+## Handle Hot Partition
+> * Random partitioning with no key: if your case doesn't need the message in order.
+> * Use a compound key: eg: for an ads aggregator: adsId + userId/geoId/...
+> * Back pressure: slow down the producer rate.
+
+## Fault Tolerance
+> * Consumer: 1. offset management. 2. rebalancing.
+
+## Retry
+> * 1. DLQ for consumer to push the dead events. 2. Retry topic for retry config times.
+
+## Retention Policy
+> * 1. retention.ms: default 7 days.
+> * 2. retention.bytes: default 1G.
+No matter which one reached, the message will be purged.
+
+# Install kafka
+> * install JDK(java development kit), kafka is running on java virtual machine.**brew install openjdk@17** # Or openjdk@11, or openjdk (which installs the latest LTS)
+> * install kafka: **brew install kafka** (this command will install kafka and zookeeper)
+> * starting kafka with steps:
+> > * start kafka: brew services start kafka 
